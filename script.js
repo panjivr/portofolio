@@ -1,6 +1,7 @@
 /* Portfolio — Panji Vatorrohman: reveal, progress, scrollspy, lightbox */
 (function () {
   var pages = Array.prototype.slice.call(document.querySelectorAll(".page"));
+  var rvEls = Array.prototype.slice.call(document.querySelectorAll(".rv"));
 
   /* Reveal on scroll */
   if ("IntersectionObserver" in window) {
@@ -9,10 +10,10 @@
         if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
       });
     }, { threshold: 0.06, rootMargin: "0px 0px -3% 0px" });
-    pages.forEach(function (p) { io.observe(p); });
-    setTimeout(function () { pages.forEach(function (p) { p.classList.add("in"); }); }, 3000);
+    rvEls.forEach(function (p) { io.observe(p); });
+    setTimeout(function () { rvEls.forEach(function (p) { p.classList.add("in"); }); }, 3000);
   } else {
-    pages.forEach(function (p) { p.classList.add("in"); });
+    rvEls.forEach(function (p) { p.classList.add("in"); });
   }
 
   /* Progress bar + back-to-top */
