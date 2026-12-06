@@ -5,16 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portfolio — Panji Vatorrohman</title>
 <meta name="description" content="Portfolio — Panji Vatorrohman. Creative Director, Digital Marketing, Logo Design, Social Media, Printing & Production, Web3 Visual Design, Web & AI Builder.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="nav" id="topnav">
+<header class="nav">
   <a class="brand" href="#top">Panji<span>Vr</span></a>
-  <button class="nav-toggle" id="navToggle" aria-label="Buka menu">&#9776;</button>
   <nav class="nav-links" id="navLinks">
     <a href="#about">About</a>
     <a href="#creative-director">Creative Director</a>
@@ -28,58 +24,83 @@
   </nav>
 </header>
 
-<main id="top">
-
-  <!-- HERO / COVER -->
-  <section class="hero">
-    <div class="hero-glow glow-a"></div>
-    <div class="hero-glow glow-b"></div>
-    <p class="hero-kicker rv">Portfolio &mdash; Panji Vr</p>
-    <h1 class="hero-title rv">Port<em>folio</em></h1>
-    <p class="hero-by rv">by Panji Vatorrohman</p>
-    <p class="hero-sub rv">Creative Director &bull; Digital Marketing &bull; Logo Design &bull; Social Media<br>
-    Printing &amp; Production &bull; Web3 Visual Design &bull; Web &amp; AI Builder</p>
-    <div class="hero-actions rv">
-      <a class="btn btn-primary" href="#creative-director">Lihat Karya</a>
-      <a class="btn btn-ghost" href="#contact">Hubungi Saya</a>
-    </div>
-    <div class="hero-line"></div>
-  </section>
-
-  <!-- ABOUT -->
-  <section class="section" id="about">
-    <div class="section-head rv">
-      <p class="eyebrow">01 &mdash; About</p>
-      <h2 class="section-title">About Me</h2>
-    </div>
-    <div class="about-grid">
-      <div class="glass about-bio rv" id="aboutBio"></div>
-      <div class="glass about-facts rv" id="aboutFacts"></div>
-    </div>
-    <div class="chip-row rv" id="expertiseChips"></div>
-  </section>
-
-  <!-- PROJECT SECTIONS (rendered from DATA) -->
-  <div id="sectionsRoot"></div>
-
-  <!-- CONTACT -->
-  <section class="section" id="contact">
-    <div class="section-head rv">
-      <p class="eyebrow">09 &mdash; Contact</p>
-      <h2 class="section-title">Let&rsquo;s Work Together</h2>
-      <p class="section-sub">Terbuka untuk proyek creative direction, branding, digital marketing, dan web development.</p>
-    </div>
-    <div class="chip-row contact-chips rv" id="contactChips"></div>
-  </section>
-
+<main id="top" class="deck">
+    <figure class="page"><img src="img/p01.jpg" alt="Sampul Portfolio Panji Vatorrohman" loading="eager"></figure>
+    <figure class="page" id="about"><img src="img/p02.jpg" alt="About Me — Panji Vatorrohman" loading="eager"></figure>
+    <figure class="page"><img src="img/p03.jpg" alt="Portfolio Panji Vatorrohman — halaman 3" loading="lazy"></figure>
+    <figure class="page" id="creative-director"><img src="img/p04.jpg" alt="Creative Director" loading="lazy"></figure>
+    <figure class="page"><img src="img/p05.jpg" alt="Portfolio Panji Vatorrohman — halaman 5" loading="lazy"></figure>
+    <figure class="page"><img src="img/p06.jpg" alt="Portfolio Panji Vatorrohman — halaman 6" loading="lazy"></figure>
+    <figure class="page"><img src="img/p07.jpg" alt="Portfolio Panji Vatorrohman — halaman 7" loading="lazy"></figure>
+    <figure class="page"><img src="img/p08.jpg" alt="Portfolio Panji Vatorrohman — halaman 8" loading="lazy"></figure>
+    <figure class="page"><img src="img/p09.jpg" alt="Portfolio Panji Vatorrohman — halaman 9" loading="lazy"></figure>
+    <figure class="page"><img src="img/p10.jpg" alt="Portfolio Panji Vatorrohman — halaman 10" loading="lazy"></figure>
+    <figure class="page"><img src="img/p11.jpg" alt="Portfolio Panji Vatorrohman — halaman 11" loading="lazy"></figure>
+    <figure class="page"><img src="img/p12.jpg" alt="Portfolio Panji Vatorrohman — halaman 12" loading="lazy"></figure>
+    <figure class="page"><img src="img/p13.jpg" alt="Portfolio Panji Vatorrohman — halaman 13" loading="lazy"></figure>
+    <figure class="page"><img src="img/p14.jpg" alt="Portfolio Panji Vatorrohman — halaman 14" loading="lazy"></figure>
+    <figure class="page"><img src="img/p15.jpg" alt="Portfolio Panji Vatorrohman — halaman 15" loading="lazy"></figure>
+    <figure class="page"><img src="img/p16.jpg" alt="Portfolio Panji Vatorrohman — halaman 16" loading="lazy"></figure>
+    <figure class="page" id="digital-marketing"><img src="img/p17.jpg" alt="Digital Marketing" loading="lazy"></figure>
+    <figure class="page"><img src="img/p18.jpg" alt="Portfolio Panji Vatorrohman — halaman 18" loading="lazy"></figure>
+    <figure class="page"><img src="img/p19.jpg" alt="Portfolio Panji Vatorrohman — halaman 19" loading="lazy"></figure>
+    <figure class="page"><img src="img/p20.jpg" alt="Portfolio Panji Vatorrohman — halaman 20" loading="lazy"></figure>
+    <figure class="page"><img src="img/p21.jpg" alt="Portfolio Panji Vatorrohman — halaman 21" loading="lazy"></figure>
+    <figure class="page"><img src="img/p22.jpg" alt="Portfolio Panji Vatorrohman — halaman 22" loading="lazy"></figure>
+    <figure class="page"><img src="img/p23.jpg" alt="Portfolio Panji Vatorrohman — halaman 23" loading="lazy"></figure>
+    <figure class="page"><img src="img/p24.jpg" alt="Portfolio Panji Vatorrohman — halaman 24" loading="lazy"></figure>
+    <figure class="page" id="logo-design"><img src="img/p25.jpg" alt="Logo Design" loading="lazy"></figure>
+    <figure class="page"><img src="img/p26.jpg" alt="Portfolio Panji Vatorrohman — halaman 26" loading="lazy"></figure>
+    <figure class="page"><img src="img/p27.jpg" alt="Portfolio Panji Vatorrohman — halaman 27" loading="lazy"></figure>
+    <figure class="page"><img src="img/p28.jpg" alt="Portfolio Panji Vatorrohman — halaman 28" loading="lazy"></figure>
+    <figure class="page"><img src="img/p29.jpg" alt="Portfolio Panji Vatorrohman — halaman 29" loading="lazy"></figure>
+    <figure class="page"><img src="img/p30.jpg" alt="Portfolio Panji Vatorrohman — halaman 30" loading="lazy"></figure>
+    <figure class="page" id="social-media"><img src="img/p31.jpg" alt="Social Media" loading="lazy"></figure>
+    <figure class="page"><img src="img/p32.jpg" alt="Portfolio Panji Vatorrohman — halaman 32" loading="lazy"></figure>
+    <figure class="page"><img src="img/p33.jpg" alt="Portfolio Panji Vatorrohman — halaman 33" loading="lazy"></figure>
+    <figure class="page"><img src="img/p34.jpg" alt="Portfolio Panji Vatorrohman — halaman 34" loading="lazy"></figure>
+    <figure class="page"><img src="img/p35.jpg" alt="Portfolio Panji Vatorrohman — halaman 35" loading="lazy"></figure>
+    <figure class="page"><img src="img/p36.jpg" alt="Portfolio Panji Vatorrohman — halaman 36" loading="lazy"></figure>
+    <figure class="page"><img src="img/p37.jpg" alt="Portfolio Panji Vatorrohman — halaman 37" loading="lazy"></figure>
+    <figure class="page"><img src="img/p38.jpg" alt="Portfolio Panji Vatorrohman — halaman 38" loading="lazy"></figure>
+    <figure class="page"><img src="img/p39.jpg" alt="Portfolio Panji Vatorrohman — halaman 39" loading="lazy"></figure>
+    <figure class="page"><img src="img/p40.jpg" alt="Portfolio Panji Vatorrohman — halaman 40" loading="lazy"></figure>
+    <figure class="page"><img src="img/p41.jpg" alt="Portfolio Panji Vatorrohman — halaman 41" loading="lazy"></figure>
+    <figure class="page"><img src="img/p42.jpg" alt="Portfolio Panji Vatorrohman — halaman 42" loading="lazy"></figure>
+    <figure class="page" id="printing"><img src="img/p43.jpg" alt="Printing & Production" loading="lazy"></figure>
+    <figure class="page"><img src="img/p44.jpg" alt="Portfolio Panji Vatorrohman — halaman 44" loading="lazy"></figure>
+    <figure class="page"><img src="img/p45.jpg" alt="Portfolio Panji Vatorrohman — halaman 45" loading="lazy"></figure>
+    <figure class="page"><img src="img/p46.jpg" alt="Portfolio Panji Vatorrohman — halaman 46" loading="lazy"></figure>
+    <figure class="page"><img src="img/p47.jpg" alt="Portfolio Panji Vatorrohman — halaman 47" loading="lazy"></figure>
+    <figure class="page" id="web3"><img src="img/p48.jpg" alt="Web3 Visual Design" loading="lazy"></figure>
+    <figure class="page"><img src="img/p49.jpg" alt="Portfolio Panji Vatorrohman — halaman 49" loading="lazy"></figure>
+    <figure class="page"><img src="img/p50.jpg" alt="Portfolio Panji Vatorrohman — halaman 50" loading="lazy"></figure>
+    <figure class="page"><img src="img/p51.jpg" alt="Portfolio Panji Vatorrohman — halaman 51" loading="lazy"></figure>
+    <figure class="page"><img src="img/p52.jpg" alt="Portfolio Panji Vatorrohman — halaman 52" loading="lazy"></figure>
+    <figure class="page"><img src="img/p53.jpg" alt="Portfolio Panji Vatorrohman — halaman 53" loading="lazy"></figure>
+    <figure class="page"><img src="img/p54.jpg" alt="Portfolio Panji Vatorrohman — halaman 54" loading="lazy"></figure>
+    <figure class="page" id="web-ai"><img src="img/p55.jpg" alt="Web & AI Builder" loading="lazy"></figure>
+    <figure class="page"><img src="img/p56.jpg" alt="Portfolio Panji Vatorrohman — halaman 56" loading="lazy"></figure>
+    <figure class="page"><img src="img/p57.jpg" alt="Portfolio Panji Vatorrohman — halaman 57" loading="lazy"></figure>
+    <figure class="page"><img src="img/p58.jpg" alt="Portfolio Panji Vatorrohman — halaman 58" loading="lazy"></figure>
+    <figure class="page"><img src="img/p59.jpg" alt="Portfolio Panji Vatorrohman — halaman 59" loading="lazy"></figure>
+    <figure class="page"><img src="img/p60.jpg" alt="Portfolio Panji Vatorrohman — halaman 60" loading="lazy"></figure>
+    <figure class="page"><img src="img/p61.jpg" alt="Portfolio Panji Vatorrohman — halaman 61" loading="lazy"></figure>
+    <figure class="page"><img src="img/p62.jpg" alt="Portfolio Panji Vatorrohman — halaman 62" loading="lazy"></figure>
+    <figure class="page"><img src="img/p63.jpg" alt="Portfolio Panji Vatorrohman — halaman 63" loading="lazy"></figure>
+    <figure class="page" id="contact"><img src="img/p64.jpg" alt="Penutup & Kontak" loading="lazy"></figure>
 </main>
 
 <footer class="footer">
-  <div class="footer-line"></div>
   <p class="footer-brand">Panji Vatorrohman</p>
-  <p class="footer-copy">Copyright &copy;2025 Panji Vatorrohman</p>
+  <div class="chips">
+    <a href="mailto:panjivrr@gmail.com">Email — panjivrr@gmail.com</a>
+    <a href="https://wa.me/6285157503744" target="_blank" rel="noopener">WhatsApp — +62-851-5750-3744</a>
+    <a href="https://www.linkedin.com/in/panji-vatorrohman-16ab65233" target="_blank" rel="noopener">My LinkedIn</a>
+    <a href="https://instagram.com/Panji_vr165" target="_blank" rel="noopener">Instagram — @Panji_vr165</a>
+  </div>
+  <p class="footer-copy">Copyright &copy; Panji Vatorrohman</p>
 </footer>
 
-<script src="script.js"></script>
 </body>
 </html>
