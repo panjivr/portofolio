@@ -1,11 +1,15 @@
-/* Panji Vr — Portfolio v4: gerak di mana-mana
-   reveal berjenjang, huruf kinetik, counter, parallax, hover hidup,
+/* Panji Vr — Portfolio v5: ungu premium + gerak LOOP terus
+   (sapuan cahaya berkala per kartu via --sd, glow kursor via --gx/--gy,
+   gradasi mengalir di CSS) + reveal, huruf kinetik, counter, parallax,
    smooth scroll easing, lightbox. Tanpa library. Hormati reduced-motion. */
 (function () {
   var RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var FINE = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var pages = Array.prototype.slice.call(document.querySelectorAll(".page"));
   var rvEls = Array.prototype.slice.call(document.querySelectorAll(".rv"));
+
+  /* ---------- Sapuan cahaya berkala: beri delay bergantian per kartu ---------- */
+  pages.forEach(function (p, i) { p.style.setProperty("--sd", ((i % 6) * 1.35) + "s"); });
 
   /* ---------- Huruf kinetik hero: pecah judul jadi huruf berjenjang ---------- */
   document.querySelectorAll(".hero-title .line").forEach(function (line, li) {
@@ -136,6 +140,8 @@
         var dy = (e.clientY - r.top) / r.height - 0.5;
         p.style.setProperty("--mx", (dx * 12).toFixed(1) + "px");
         p.style.setProperty("--my", (dy * 10).toFixed(1) + "px");
+        p.style.setProperty("--gx", (((e.clientX - r.left) / r.width) * 100).toFixed(1) + "%");
+        p.style.setProperty("--gy", (((e.clientY - r.top) / r.height) * 100).toFixed(1) + "%");
       });
       p.addEventListener("mouseleave", function () {
         p.style.setProperty("--mx", "0px");
