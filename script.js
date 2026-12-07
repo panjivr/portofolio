@@ -192,7 +192,11 @@
       var el = document.querySelector(id);
       if (!el) return;
       e.preventDefault();
-      var y = el.getBoundingClientRect().top + window.scrollY - 84;
+      /* Offset lompat mengikuti tinggi header AKTUAL (header HP kini dua baris
+         gara-gara bilah navigasi — angka mati 84px membuat label seksi tertutup header) */
+      var navEl = document.getElementById("nav");
+      var off = (navEl ? navEl.offsetHeight : 84) + 14;
+      var y = el.getBoundingClientRect().top + window.scrollY - off;
       if (id === "#top") y = 0;
       smoothTo(Math.max(0, y));
       history.replaceState(null, "", id);
