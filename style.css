@@ -105,7 +105,7 @@ i{font-style:normal}
 .nav-cta{
   color:var(--text)!important;font-weight:700;
   border:1px solid rgba(196,181,253,.35);border-radius:99px;
-  padding:9px 20px!important;
+  padding:11px 20px!important; /* tinggi total ±44px — target sentuh aman */
   transition:border-color .3s var(--ease),background .3s var(--ease),transform .3s var(--ease)!important;
 }
 .nav-cta:hover{background:var(--accent);border-color:var(--accent-2);transform:translateY(-1px)}
@@ -119,6 +119,9 @@ i{font-style:normal}
   position:relative;
   padding:clamp(130px,17vh,190px) clamp(20px,4vw,48px) clamp(56px,8vh,90px);
   max-width:var(--wrap);margin:0 auto;
+  /* Mesh kerucut ::before menjorok keluar kotak hero (inset negatif + rotasi) —
+     wajib dipotong di tepi hero, kalau tidak ia menggelembungkan lebar dokumen. */
+  overflow:hidden;overflow:clip;
 }
 /* Mesh kerucut berputar — lapisan gerak besar di belakang hero */
 .hero::before{
@@ -183,6 +186,14 @@ i{font-style:normal}
   font-size:clamp(4.2rem,13.2vw,12.5rem);
   line-height:.92;letter-spacing:-.015em;text-transform:uppercase;
   display:flex;flex-wrap:wrap;gap:0 .22em;
+  /* Sapuan cahaya ::after bergerak ±135% — potong di kotak judul agar tidak
+     meluber ke lebar dokumen. Efek samping baik: huruf yang naik saat masuk
+     tampak muncul dari balik tepi bawah judul (mask reveal).
+     Padding diimbangi margin negatif (tata letak tidak bergeser) supaya kotak
+     potongnya lebih longgar: ekor huruf "J" yang turun melewati kotak baris
+     (line-height .92) dan sudut huruf saat rotasi masuk tidak ikut terpotong. */
+  overflow:hidden;overflow:clip;
+  padding:.05em .05em .12em;margin:-.05em -.05em -.12em;
 }
 /* Sapuan cahaya berkala melintasi judul — loop, tidak pernah berhenti */
 .hero-title::after{
@@ -446,7 +457,7 @@ i{font-style:normal}
 .footer-giant{
   max-width:var(--wrap);margin:clamp(40px,6vh,64px) auto 0;
   font-family:var(--font-display);font-weight:700;text-transform:uppercase;
-  font-size:clamp(4.2rem,17.8vw,17rem);line-height:.82;letter-spacing:-.01em;
+  font-size:clamp(3.4rem,17.8vw,17rem);line-height:.82;letter-spacing:-.01em;
   text-align:center;white-space:nowrap;user-select:none;
   overflow:hidden;padding-top:.06em;
   transform:translateY(.09em);
@@ -516,6 +527,29 @@ i{font-style:normal}
 }
 
 /* ---------- Responsif ---------- */
+/* Laptop kecil / tablet landscape: nav dipadatkan agar brand + 9 tautan + CTA muat lega */
+@media (min-width:961px) and (max-width:1240px){
+  .nav{padding-left:28px;padding-right:28px}
+  .brand{font-size:1.18rem}
+  .nav-links{gap:17px}
+  .nav-links a{font-size:.82rem}
+  .nav-cta{padding:11px 17px!important}
+}
+/* Label seksi: nama panjang ("Printing & Production") tidak muat sebaris di layar kecil —
+   bungkus rapi: nomor + nama di baris pertama (nama boleh 2 baris), garis mengalir
+   jadi baris sendiri selebar penuh di bawahnya; hitungan halaman disembunyikan. */
+@media (max-width:720px){
+  .sec-label{flex-wrap:wrap;row-gap:12px}
+  .sec-name{flex:1 1 auto;min-width:0;font-size:clamp(1.45rem,6.8vw,2.1rem)}
+  .sec-line{flex:1 1 100%}
+  .sec-count{display:none}
+}
+/* Target sentuh ≥44px untuk tautan teks di HP */
+@media (max-width:640px){
+  .fcol a{padding-top:9px;padding-bottom:9px}
+  .cta-links a{padding:10px 4px}
+  .fbar-top{padding:10px 0}
+}
 @media (max-width:960px){
   .nav-links a:not(.nav-cta){display:none}
   .hero-stats{grid-template-columns:repeat(2,1fr);gap:0 8px}
@@ -528,7 +562,6 @@ i{font-style:normal}
   .hero{padding-top:118px}
   .hero-title{font-size:clamp(3.9rem,21vw,6rem)}
   .hero-badge{display:none}
-  .sec-count{display:none}
   .btn{padding:15px 26px}
   .btn-xl{padding:17px 32px;font-size:1.02rem}
   .cta-actions .btn{width:100%;justify-content:center}
