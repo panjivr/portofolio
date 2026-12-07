@@ -14,7 +14,7 @@
   --line-soft:rgba(196,181,253,.08);
   --text:#F4F1FA;
   --muted:#B3A8CC;
-  --muted-2:#7E739E;
+  --muted-2:#8B7FB3; /* diterangkan dari #7E739E: kontras di latar footer naik 4,49 -> 5,37:1 (audit WCAG) */
   --accent:#7C3AED;
   --accent-2:#A855F7;
   --accent-3:#C4B5FD;
@@ -26,14 +26,14 @@
 }
 
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
 html,body{background:var(--bg)}
 body{
   font-family:var(--font-body);
   color:var(--text);
   line-height:1.6;
   -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
+  overflow-x:hidden;overflow-x:clip;
 }
 /* Mesh latar global: gradasi ungu yang terus bergeser pelan di balik semua seksi */
 body::before{
@@ -249,7 +249,8 @@ i{font-style:normal}
 .btn:hover .arr{transform:translate(2px,-2px)}
 .btn-primary{
   color:#fff;
-  background:linear-gradient(110deg,#7C3AED 0%,#9333EA 30%,#A855F7 52%,#7C3AED 80%);
+  /* Stop terang digelapkan #A855F7 -> #A03DF5: kontras teks putih naik 3,96 -> 4,69:1 (audit WCAG) */
+  background:linear-gradient(110deg,#7C3AED 0%,#9333EA 30%,#A03DF5 52%,#7C3AED 80%);
   background-size:230% 100%;
   animation:flowBtn 4.5s linear infinite;
   box-shadow:0 10px 36px -10px rgba(124,58,237,.75),0 0 0 1px rgba(196,181,253,.22) inset;
@@ -330,7 +331,7 @@ i{font-style:normal}
 .sec-no{
   font-family:var(--font-display);font-weight:700;color:#EDE9FE;
   font-size:clamp(1rem,1.6vw,1.2rem);letter-spacing:.18em;
-  background:linear-gradient(120deg,var(--accent),var(--accent-2));
+  background:linear-gradient(120deg,var(--accent),#9333EA); /* ujung digelapkan: teks pil di atasnya >= 4,9:1 */
   border:1px solid rgba(196,181,253,.45);border-radius:99px;padding:6px 14px;
   align-self:center;flex:none;
   box-shadow:0 6px 22px -6px rgba(124,58,237,.7);
@@ -450,7 +451,7 @@ i{font-style:normal}
   color:var(--muted-2);margin-bottom:20px;
 }
 .fcol a{
-  display:block;width:fit-content;padding:5px 0;color:var(--muted);font-weight:500;
+  display:block;width:fit-content;padding:10px 0;color:var(--muted);font-weight:500; /* tinggi ±46px — target sentuh >= 44px */
   transition:color .3s var(--ease),transform .3s var(--ease);
 }
 .fcol a:hover{color:var(--text);transform:translateX(5px)}
@@ -531,8 +532,8 @@ i{font-style:normal}
 @media (min-width:961px) and (max-width:1240px){
   .nav{padding-left:28px;padding-right:28px}
   .brand{font-size:1.18rem}
-  .nav-links{gap:17px}
-  .nav-links a{font-size:.82rem}
+  .nav-links{gap:15px}
+  .nav-links a{font-size:.82rem;white-space:nowrap}
   .nav-cta{padding:11px 17px!important}
 }
 /* Label seksi: nama panjang ("Printing & Production") tidak muat sebaris di layar kecil —
@@ -544,14 +545,38 @@ i{font-style:normal}
   .sec-line{flex:1 1 100%}
   .sec-count{display:none}
 }
-/* Target sentuh ≥44px untuk tautan teks di HP */
+/* Target sentuh ≥44px untuk tautan teks di HP (tautan footer sudah ≥44px dari padding dasarnya) */
 @media (max-width:640px){
-  .fcol a{padding-top:9px;padding-bottom:9px}
   .cta-links a{padding:10px 4px}
   .fbar-top{padding:10px 0}
 }
 @media (max-width:960px){
-  .nav-links a:not(.nav-cta){display:none}
+  /* Navigasi HP: tautan seksi jadi bilah pil yang bisa digeser menyamping di bawah
+     brand — tidak ada lagi tautan yang hilang; CTA ditaruh paling depan bilah. */
+  .nav{flex-wrap:wrap}
+  .nav-links{
+    order:3;flex:1 1 100%;gap:8px;margin-top:4px;
+    overflow-x:auto;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;padding:6px 2px 8px;
+  }
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{
+    flex:none;display:inline-flex;align-items:center;min-height:44px;
+    padding:10px 16px;border:1px solid var(--line);border-radius:99px;
+    background:rgba(196,181,253,.05);font-size:.85rem;white-space:nowrap;
+  }
+  .nav-links a:not(.nav-cta)::after{display:none}
+  .nav-links a.active{
+    background:linear-gradient(120deg,var(--accent),#A03DF5);
+    border-color:transparent;color:#fff;
+  }
+  .nav-links a.nav-cta{
+    order:-1;min-height:44px;
+    background:linear-gradient(120deg,var(--accent),#A03DF5);
+    border-color:transparent;color:#fff;
+  }
+  .hero{padding-top:152px}
+  .sec-label{scroll-margin-top:124px} /* header dua baris lebih tinggi — label tidak tertutup saat lompat dari bilah */
   .hero-stats{grid-template-columns:repeat(2,1fr);gap:0 8px}
   .stat{padding-top:20px}
   .stat:nth-child(3){border-left:none;padding-left:0}
@@ -559,7 +584,7 @@ i{font-style:normal}
   .fcol-brand{grid-column:1/-1}
 }
 @media (max-width:560px){
-  .hero{padding-top:118px}
+  .hero{padding-top:150px} /* ruang untuk header dua baris (brand + bilah navigasi) */
   .hero-title{font-size:clamp(3.9rem,21vw,6rem)}
   .hero-badge{display:none}
   .btn{padding:15px 26px}
